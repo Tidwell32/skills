@@ -34,8 +34,8 @@ Install: **`z-map`, `z-log`, `z-build`** (for `z-review`), **`z-ground`**.
 - `z-build`'s other skills sit installed but dormant; that's the cost of `z-review` living in the
   same plugin. Invoke `z-tdd` or `z-debug` by name when a change is edge-case heavy or a bug
   won't yield.
-- For teammates' PRs and large diffs, use Claude Code's built-in `/code-review` alongside
-  `z-review`.
+- For teammates' PRs, use `z-review`'s teammate-PR mode, not a second generic review. The author's
+  agent has already run that one. For large diffs of your own, add the built-in `/code-review`.
 - Skip: `z-learn` (unless you want a teaching cadence), `z-commit`, `z-upgrade`, `z-subagent`.
 
 ### Mid-tier, or frontier at low effort / under cost pressure (e.g. Sonnet-class)

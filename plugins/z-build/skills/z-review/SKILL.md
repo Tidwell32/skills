@@ -1,6 +1,6 @@
 ---
 name: z-review
-description: Use when a change is implemented and tests pass and you want fresh-context eyes on the diff before handing it off — the mandatory review beat of z-build, also usable on its own. Triggers on "review this", "review the changes", "review the diff", "fresh eyes on this".
+description: Use when a change is implemented and tests pass and you want fresh-context eyes on the diff before handing it off — the mandatory review beat of z-build, also usable on its own. Also use for a teammate's PR (teammate-PR mode). Triggers on "review this", "review the changes", "review the diff", "fresh eyes on this", "review PR 1234", "review <name>'s PR".
 ---
 
 # z-review
@@ -11,20 +11,23 @@ Get a genuine fresh-eyes pass on the finished diff, then triage what comes back.
 
 **Core principle: fresh context is the whole point.** You wrote the code, so you can't unsee your own intent — you read the diff as you meant it, not as it is. A subagent starting cold reads what's actually there. This is the one place in the lean loop a subagent earns its tokens, which is why it's mandatory.
 
-## Run the Review
+## Pick the mode
+
+| Whose diff | Mode |
+| --- | --- |
+| **Ours**: what this session (or the user) just built, usually uncommitted | **Own-diff** (below): one fresh subagent hunting bugs in the diff. |
+| **A teammate's PR**, which their own AI review has probably already been over | **Teammate-PR**: follow [teammate-pr.md](teammate-pr.md). It skips the diff-only bug hunt the author already ran, and reviews intent, blast radius, local house knowledge, test quality, and runtime instead. |
+
+When it's ambiguous, ask "whose diff is this?" A PR number, a `pr-<n>` worktree, or a teammate's
+name means teammate-PR mode.
+
+## Run the Review (own-diff mode)
 
 Dispatch **one** fresh subagent (general-purpose, with file-reading and shell access) using the prompt in [reviewer-prompt.md](reviewer-prompt.md). It assembles the full change itself — committed, staged, unstaged, and untracked, since z-build leaves work uncommitted — reads the changed files for context, and returns findings classified by severity — correctness/security bugs first, then reuse/simplification/efficiency — each tagged **CONFIRMED** (traced) or **PLAUSIBLE** (suspected).
 
 One subagent, one pass. Don't fan out multiple reviewers for an ordinary change.
 
-**Which review to use:**
-
-| Situation | Use |
-| --- | --- |
-| Your own diff, mid-build or before the PR (uncommitted work included) | this skill — one fresh subagent |
-| A teammate's PR, or a large/high-stakes diff of your own | the built-in `/code-review` (PR-number targets, a verification pass, `--comment` to post inline). Suggest it; the user launches it. |
-
-A repo-local reviewer agent pinned to a weaker model, or carrying its own copy of the conventions, is the worst of the three: weaker reasoning and drifted rules. Prefer these two.
+**Other reviewers:** for a large or high-stakes diff of your own, add the built-in `/code-review` (a verification pass, PR-number targets). Suggest it; the user launches it. Don't use it for a teammate's PR: it asks the same generic question the author's review already answered. A repo-local reviewer agent pinned to a weaker model, or carrying its own copy of the conventions, is the weakest option: weaker reasoning and drifted rules.
 
 ## Triage With Rigor
 
@@ -50,7 +53,9 @@ Quality cleanups beyond bug-hunting (reuse, dead weight, altitude) are `z-simpli
 - **Fanning out many reviewers** — one fresh subagent for an ordinary diff.
 - **Skipping the re-test after fixes** — a fix is a change; re-run and show evidence.
 - **Committing the result** — never; hand off the working tree.
+- **Running own-diff mode on a teammate's PR** — it repeats the review the author already ran. Use teammate-PR mode.
+- **Posting to a teammate's PR** — never. Hand the findings over with comment-ready wording; the user posts.
 
 ## Model fit
 
-Needed at every tier. A model can't get fresh context on its own work, however capable it is. Pair it with the built-in `/code-review` for teammates' PRs and large diffs. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.
+Needed at every tier. A model can't get fresh context on its own work, however capable it is. Teammate-PR mode matters at every tier too: a stronger model makes the author's self-review better, which makes a repeat of it worth less. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.
