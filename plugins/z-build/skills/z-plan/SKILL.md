@@ -34,3 +34,7 @@ Two things, both ephemeral:
 - **Skipping the buy-in gate on non-trivial work** — the gate is the value; a wrong approach is cheapest to fix before it's built.
 - **Gating a trivial task** — one line and proceed; don't stage a decision with an obvious answer.
 - **No verification target** — an approach that doesn't name how it'll be proven invites "should work" claims later. Decide the evidence up front.
+
+## Model fit
+
+Frontier models plan well in plan mode, and repo ticket conventions belong in project docs. Make this the default on mid-tier and small models, which tend to start editing first. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

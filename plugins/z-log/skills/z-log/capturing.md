@@ -21,7 +21,7 @@ Before writing, pick the home (SKILL.md, "What goes where"):
 
 ## The wrap-up synthesis pass
 
-When the user says "wrap up" (or you're handing off), do a short pass over what the session actually did:
+When the user says "wrap up", when the PR for the session's work has just been created, or when you're handing off, do a short pass over what the session actually did. The session-start hook reminds you of this duty; it is the only thing that prompts capture, so don't let it slide:
 
 1. Identify the 0–N things that meet the bar above, and route each. Most sessions produce 0–3. Many produce zero — that's fine. (If an item is an existing **open thread** whose work just finished, it's a _curate_ action — close and archive it per `curating.md` — not a new capture. If a thread's status changed, update its two lines in place.)
 2. **Propose** them to the user as a short list, each tagged with its destination (digest / map / inventory), before writing. Let the user cut or reword. Do **not** silently capture — the whole point of model-authored (not auto) capture is signal over noise. _Fallback:_ when there's no user to confirm (autonomous or non-interactive run), apply the bar strictly yourself and record, alongside the entries, a one-line note of what you captured and what you excluded — so the choice stays reviewable. "Propose first" is the interactive default, not a hard block.
@@ -48,6 +48,7 @@ Good vs weak:
 
 - Add it to the matching section **inside the `<!--worklog-->` markers** in `.z/log/log.md`: Open threads / Decisions / Gotchas. Keep the newest at the top of its section.
 - **Use a targeted Edit** (or `>>` for the archive). Never rewrite the file — other sessions may be writing it too.
+- **Any edit that drops an entry from the digest archives it first** — not only during a curate pass. Updating a thread mid-session and deleting the old line silently loses history.
 - Update `.z/log/meta.json` `last_updated` (UTC ISO 8601, e.g. `date -u +%Y-%m-%dT%H:%M:%SZ`).
 - If the digest is now over `digest_budget_lines` (~60), run a curate pass (`curating.md`) before finishing. Never raise the budget to fit.
 

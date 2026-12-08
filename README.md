@@ -13,6 +13,8 @@ Zack's personal collection of custom skills for Claude, distributed as a Claude 
 - **z-subagent** — delegation discipline for subagents. Decides when to delegate vs. read directly, then dispatches with a real contract — one goal, a scope fence, an exact return shape, a hard size cap, `file:line` grounding with confidence tags — so agents return compact, verifiable results instead of dumps.
 - **z-ground** — ground-truth API verification. Pins the installed version, reads the actual surface (types, source, `--help`), follows the repo's existing call sites, and probes with a throwaway script when still unsure. Never codes from memory against a version-sensitive API.
 
+**Which to install:** not every skill earns its place with every model. See [MODEL-FIT.md](MODEL-FIT.md) — with a frontier model at medium–high effort you need `z-map`, `z-log`, `z-build` (for `z-review`) and `z-ground`; the rest are for smaller models or deliberate use.
+
 ## Install
 
 Inside Claude Code, add this marketplace once, then install the skills you want:

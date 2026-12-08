@@ -1,6 +1,6 @@
 ---
 name: z-subagent
-description: Use when delegating work to subagents — ad-hoc research, codebase sweeps, parallel fan-out, verification passes, or any agent dispatch — to decide whether to delegate at all and to write contracts that return compact, verifiable results instead of dumps. Triggers on "fan out", "delegate this", "spawn an agent", "research X across the codebase", "have an agent look at…", and before writing any subagent prompt.
+description: Load BEFORE writing any Agent / Task / subagent prompt — every dispatch, including a single "spin up a subagent to…". Decides whether to delegate at all, then shapes the prompt into a contract that returns a compact, verifiable result instead of a dump. Triggers on "fan out", "delegate this", "spawn an agent", "spin up a subagent", "research X across the codebase", "have an agent look at…".
 ---
 
 # z-subagent
@@ -31,6 +31,8 @@ For findings-shaped work (reviews, audits, bug hunts), add the **refute-pass**: 
 
 A subagent starts cold: nothing injected at session start reaches it. With `z-map` / `z-log` installed, a SubagentStart hook gives it the map's orientation and the worklog's gotchas — but not the rest of the map, and not what you've learned this session. So put the starting point in the scope fence: the map section or key files that bound the task (`.z/map/map.md` → "Key-files index", `src/billing/`), and any gotcha you already know applies. An agent told where to start reads a few files; one told nothing re-explores the tree and pays for it in your tokens and its accuracy.
 
+**Give it the right tree.** If your checkout isn't on the ref the task is about (a feature branch while mapping `main`, a worktree on someone else's PR), the agent will happily read the wrong code. Extract the ref read-only — `git archive <ref> | tar -x -C <scratch>` — point the scope fence at that directory, and forbid the working tree. Run git history commands against refs, not the checkout.
+
 ## Fan-Out
 
 - **One agent per independent axis** — per module, per question, per review dimension. Not N agents on the same question hoping volume becomes coverage. (The exception is adversarial verification, where independent votes on the same claim are the point.)
@@ -58,3 +60,7 @@ Copy their skeletons; change the task.
 - **Serial dispatch of independent work** — batch the launches in one go.
 - **Fan-out as volume** — more agents on the same question adds noise, not coverage (adversarial votes excepted).
 - **Acting on findings unverified** — subagent output is input; triage it.
+
+## Model fit
+
+Frontier models delegate competently with a plain "spin up a subagent to…". The return contract still pays off on fan-out and broad sweeps, where reports would otherwise turn into dumps. Make this the default on mid-tier and small models. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

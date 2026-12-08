@@ -80,3 +80,7 @@ This mode covers three kinds of work. Read the matching file for the specifics:
 - **Forgetting to let the user try first at forks** — predicting before the reveal is what makes it stick.
 - **Telegraphing the answer right before asking a fork** — if you've already laid out the deciding heuristic, the "prediction" is gift-wrapped. Ask first, explain after.
 - **Forcing the "right" tool when the user wanted to learn a simpler one** — if what they asked to learn is overkill for the task (argparse for one arg, a class for a one-off), name that tradeoff out loud instead of silently overriding their instinct.
+
+## Model fit
+
+Model capability isn't the deciding factor. This is a mode for the human who wants to learn while building, and it fits any tier. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

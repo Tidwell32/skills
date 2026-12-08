@@ -52,3 +52,7 @@ For a bug: the failing test must **reproduce the bug** first. A fix isn't verifi
 - Fixing a bug with no failing test reproducing it → write that test first.
 
 All of these mean: get back to red→green, with the run output as evidence.
+
+## Model fit
+
+Optional with frontier models. Invoke it by name for edge-case-heavy logic or a bug reproduction. On small models it is the most reliable guard against code that passes by accident. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

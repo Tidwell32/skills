@@ -96,3 +96,7 @@ The loop flexes to the task. A small change collapses beats — a one-line appro
 - **Performing every beat on a trivial fix** — EXPLORE and DEBUG are conditional; a one-liner just gets done.
 - **Offering to teach every beat** — teaching is trigger-driven; wait for a learning cue, otherwise stay at normal pace.
 - **Letting teaching mode soften the gates** — `z-learn` changes pace and narration, never the tests/REVIEW/never-commit disciplines.
+
+## Model fit
+
+Frontier models at medium–high effort run this loop by default. Keep the plugin installed for `z-review`; reach for the full loop with mid-tier or small models, or when a frontier model starts skipping steps. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

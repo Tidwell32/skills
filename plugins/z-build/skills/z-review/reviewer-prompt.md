@@ -10,13 +10,15 @@ You are reviewing a code change with fresh eyes. The author cannot see their own
 
 **Assemble the full change first.** The work is usually **uncommitted** — it may sit in the working tree, the index, untracked files, recent commits, or any mix. If you only diff committed history you will review nothing. Gather all of it:
 
-1. Find the base: `git merge-base HEAD <base-branch>` (default branch if unsure — `main` or `master`).
+1. Find the base **on the remote**: `git fetch origin <base-branch>` then `git merge-base HEAD origin/<base-branch>` (default branch if unsure — `main` or `master`). Never the local branch: in a worktree setup it is rarely pulled, and a stale base pulls already-merged PRs into the diff.
 2. Capture every layer of the change:
-   - `git diff <base>...HEAD` — anything already committed on this branch.
+   - `git diff <merge-base>..HEAD` — anything already committed on this branch.
    - `git diff --cached` — staged but uncommitted changes.
    - `git diff` — unstaged working-tree changes to tracked files.
    - `git status --porcelain` — then **read each untracked (`??`) file in full**; new files never show up in a diff but are part of the change.
 3. Read the changed files around each hunk for enough context to judge correctness. Stay within the changed surface — don't review the whole codebase.
+
+**Scope: only what this change touched.** Findings must sit on lines the change added or modified, or be bugs the change causes elsewhere. Problems in untouched code are not this change's to fix — list them in a final **Pre-existing (out of scope)** section, one line each, so they can be logged as tech debt without derailing the review.
 
 **Report findings classified by severity, bugs first:**
 

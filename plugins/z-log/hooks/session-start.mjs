@@ -18,6 +18,7 @@ import { join, resolve } from "node:path";
 
 const DEFAULT_BUDGET_LINES = 60;
 const DAY_MS = 24 * 60 * 60 * 1000;
+const QUIET_DAYS = 7;
 
 function emit(event, additionalContext) {
   const out = { continue: true, suppressOutput: true };
@@ -56,6 +57,14 @@ function digestSection(digest, pattern) {
   if (end === -1) end = lines.length;
   const body = lines.slice(start + 1, end).join("\n").trim();
   return body || null;
+}
+
+// Days since the worklog was last written, or null when unknown.
+function ageDays(meta) {
+  const when = meta && meta.last_updated;
+  if (!when) return null;
+  const age = Math.round((Date.now() - Date.parse(String(when).slice(0, 10))) / DAY_MS);
+  return Number.isNaN(age) ? null : age;
 }
 
 function freshness(meta) {
@@ -171,6 +180,12 @@ function main() {
     "",
     `> Worklog${freshness(meta)}. Add decisions / gotchas / open threads with the \`z-log\` skill; full history in .z/log/archive.md.`,
   ];
+  // Capture is model-authored by design, so nothing else prompts it. Tie it to wrap-up.
+  const age = ageDays(meta);
+  const quiet = age !== null && age >= QUIET_DAYS ? ` The worklog has had no entries for ${age} days.` : "";
+  out.push(
+    `> **Wrap-up duty:** when this session wraps up — usually right after the PR is created — propose 0–3 worklog entries (decisions, gotchas, threads to open or close) for the user to approve.${quiet}`,
+  );
   if (digest) {
     const budget = Number(meta && meta.digest_budget_lines) || DEFAULT_BUDGET_LINES;
     const used = digest.split("\n").length;

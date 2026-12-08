@@ -54,3 +54,7 @@ Report what was cut and why, with the final test output. **Do not stage, commit,
 - **Batching cuts without re-testing** — one change at a time, green between.
 - **Keeping a new helper without searching first** — reuse is the highest-value cut; look before you keep.
 - **Golfing** — clever compression that costs the reader is a regression, not a simplification.
+
+## Model fit
+
+Overlaps Claude Code's built-in `/simplify`; prefer that one with frontier models. This skill still helps smaller models that over-build. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

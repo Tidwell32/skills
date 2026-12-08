@@ -1,6 +1,6 @@
 ---
 name: z-ground
-description: Use before writing code against any API you haven't verified in this project — an unfamiliar or fast-moving library, a version-sensitive framework, a CLI's flags, a config schema — to check installed reality instead of coding from memory. Triggers on first use of a dependency, "which version do we have", framework majors, and hallucinated-API errors ("no such method", "unexpected keyword", "cannot import").
+description: Use before writing code against any API you haven't verified in this project — an unfamiliar or fast-moving library, a version-sensitive framework, a CLI's flags, a config schema — to check installed reality instead of coding from memory. Triggers on first use of a dependency, any dependency-upgrade or vulnerability-bump ticket, "which version do we have", framework majors, and hallucinated-API errors ("no such method", "unexpected keyword", "cannot import").
 ---
 
 # z-ground
@@ -44,3 +44,7 @@ Once verified, it's ground — build on it without re-checking every turn.
 - **Latest docs, old install** — always match the docs to the lockfile version.
 - **Probing inside the repo** — scratch scripts go in a temp directory, never the working tree, never committed.
 - **Re-verifying endlessly** — verification is per-session, not per-call. Once grounded, move on.
+
+## Model fit
+
+Worth keeping at every tier. Frontier models know to check installed versions, but skip it under time pressure, and coding an API from memory is the costliest silent mistake on dependency upgrades. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

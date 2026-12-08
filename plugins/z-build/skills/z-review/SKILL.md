@@ -17,15 +17,23 @@ Dispatch **one** fresh subagent (general-purpose, with file-reading and shell ac
 
 One subagent, one pass. Don't fan out multiple reviewers for an ordinary change.
 
-**Heavier option:** for a large or high-stakes diff, the built-in `/code-review` (including its cloud `ultra` mode) does a deeper multi-angle review. Mention it to the user; don't launch it yourself.
+**Which review to use:**
+
+| Situation | Use |
+| --- | --- |
+| Your own diff, mid-build or before the PR (uncommitted work included) | this skill — one fresh subagent |
+| A teammate's PR, or a large/high-stakes diff of your own | the built-in `/code-review` (PR-number targets, a verification pass, `--comment` to post inline). Suggest it; the user launches it. |
+
+A repo-local reviewer agent pinned to a weaker model, or carrying its own copy of the conventions, is the worst of the three: weaker reasoning and drifted rules. Prefer these two.
 
 ## Triage With Rigor
 
 Findings are input, not orders. For each one:
 
 1. **Verify it against the code.** Confirm the issue is real and the reviewer understood the context. Fresh-context reviewers miss intent and invent problems that aren't there. Budget effort by the confidence tag: spot-check a **CONFIRMED** finding; treat a **PLAUSIBLE** one as a hypothesis to verify from scratch.
-2. **Decide.** Real → fix it. Wrong or not worth it → say so, with the evidence for why. Don't implement a change you can't justify just because a reviewer suggested it.
-3. **Fix the real ones one at a time**, then re-run the tests (the TEST iron law still holds: show real output).
+2. **Check scope.** A finding on code the change didn't touch goes to the user as tech debt to log, not into this change.
+3. **Decide.** Real → fix it. Wrong or not worth it → say so, with the evidence for why. Don't implement a change you can't justify just because a reviewer suggested it.
+4. **Fix the real ones one at a time**, then re-run the tests (the TEST iron law still holds: show real output).
 
 Push back when the reviewer is wrong — performative agreement produces worse code than no review.
 
@@ -42,3 +50,7 @@ Quality cleanups beyond bug-hunting (reuse, dead weight, altitude) are `z-simpli
 - **Fanning out many reviewers** — one fresh subagent for an ordinary diff.
 - **Skipping the re-test after fixes** — a fix is a change; re-run and show evidence.
 - **Committing the result** — never; hand off the working tree.
+
+## Model fit
+
+Needed at every tier. A model can't get fresh context on its own work, however capable it is. Pair it with the built-in `/code-review` for teammates' PRs and large diffs. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

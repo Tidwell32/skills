@@ -51,3 +51,7 @@ Call out and propose excluding: secrets/keys/tokens, debug prints (`console.log`
 - **Vague messages** ("update code", "fixes stuff") — say what changed and why.
 - **Committing debug/secret/unrelated noise** — flag it instead of sweeping it in.
 - **Ignoring untracked files** — new files are part of the change; read them before proposing.
+
+## Model fit
+
+Frontier models group commits well without it. Useful with small models, or when commit hygiene matters to a team. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

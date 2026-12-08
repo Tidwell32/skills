@@ -113,7 +113,10 @@ function stalenessVerdict(root, meta) {
   } catch {
     /* ignore */
   }
-  return `Map is STALE: ${commits} commits / ${files} files behind ${base} (built @ ${short}). Verify its claims against source, and run \`z-map refresh\` (a \`z-log\` curate pass does this) before relying on it.`;
+  return {
+    stale: true,
+    text: `Map is STALE: ${commits} commits / ${files} files behind ${base} (built @ ${short}). Verify its claims against source before relying on them.`,
+  };
 }
 
 function main() {
@@ -200,12 +203,14 @@ function main() {
     ? m[1].trim()
     : "(orientation markers not found in .z/map/map.md — read the file directly)";
 
-  let staleness;
+  let verdict;
   try {
-    staleness = stalenessVerdict(root, meta);
+    verdict = stalenessVerdict(root, meta);
   } catch {
-    staleness = "Map staleness unknown.";
+    verdict = "Map staleness unknown.";
   }
+  const staleness = typeof verdict === "string" ? verdict : verdict.text;
+  const isStale = typeof verdict === "object" && verdict.stale;
 
   const ctx = [
     isSubagent
@@ -215,9 +220,17 @@ function main() {
     orientation,
     "",
     `> ${staleness} Full map: .z/map/map.md — read its key-files index, external contracts and conventions before grepping the whole tree.`,
-  ].join("\n");
+  ];
+  // A banner alone gets ignored session after session. Tie the refresh to wrap-up, when the
+  // session has just explored the code and the user is already reviewing what changed.
+  if (isStale && !isSubagent) {
+    ctx.push(
+      "> **Wrap-up duty:** don't refresh mid-task. When this session wraps up — usually right after the PR is created, or when the user says wrap up — ask the user once whether to run `z-map refresh` now. A refresh fans out subagents, so never start one unasked.",
+    );
+  }
+  const text = ctx.join("\n");
 
-  emit(event, ctx);
+  emit(event, text);
 }
 
 try {

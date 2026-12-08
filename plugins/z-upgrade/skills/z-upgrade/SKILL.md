@@ -43,3 +43,7 @@ Treat an upgrade as a **controlled migration, not a version bump.** Read what ch
 - **Refactoring mid-upgrade** — keep the upgrade diff pure; separate commits for cleanups.
 - **Ignoring the lockfile** — review transitive changes; they ship too.
 - **Silently skipping a deprecation** — record every deferred one.
+
+## Model fit
+
+Frontier models handle minor bumps without it. Use it for major versions and breaking-change releases at any tier, and by default on mid-tier and small models. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

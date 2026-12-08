@@ -99,7 +99,7 @@ The hook injects exactly the block between the `<!--worklog-->` markers, so keep
 | User says                         | You do                                                                              |
 | --------------------------------- | ----------------------------------------------------------------------------------- |
 | "log this" / "note this decision" | Capture one entry (`capturing.md`) into the right section — or the right home; update `meta.json` |
-| "wrap up" / end of work           | Synthesis pass: scan the session, **propose** 0–N entries, write the confirmed ones |
+| "wrap up" / PR just created / end of work | Synthesis pass: scan the session, **propose** 0–N entries, write the confirmed ones; if the map hook flagged STALE, ask once about `z-map refresh` |
 | "worklog" / "what's open?"        | Show the digest + freshness (last updated, lines vs budget)                         |
 | "what did we decide about X?"     | Search the digest, then `.z/log/archive.md`                                         |
 | "curate" / "prune the worklog"    | Run the curate pass (`curating.md`)                                                 |
@@ -116,3 +116,7 @@ The hook injects exactly the block between the `<!--worklog-->` markers, so keep
 - **Rewriting a shared file** — Edit or append; never a whole-file write.
 - **Vague entries** — date it, state the alternative rejected, point at the file and symbol or commit when useful.
 - **Committing for the user** — write the files, summarize, hand off.
+
+## Model fit
+
+Needed at every tier. Cross-session memory is the one thing no model does on its own. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

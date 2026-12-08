@@ -41,3 +41,7 @@ Two or three failed hypotheses means stop guessing and widen the net: shrink to 
 - **Re-applying a fix that already failed** — a failed fix is a refuted hypothesis; retrying it unchanged is evidence ignored, not persistence.
 - **Fixing without a reproduction** — if you can't reproduce it, you can't prove you fixed it.
 - **Leaving debug logs behind** — clean up the instrumentation once it's solved.
+
+## Model fit
+
+Frontier models usually debug by hypothesis without prompting. Invoke this by name when a bug has resisted two fixes, or run it by default on mid-tier and small models, where fix-by-guessing is the common failure. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

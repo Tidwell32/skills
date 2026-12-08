@@ -36,3 +36,7 @@ Then hand off to `z-plan` to turn the direction into ordered steps. Ideation is 
 - **Turning ideation into a spec ceremony** — the output is an agreed direction, not a document.
 - **Exploring a task that has one obvious approach** — skip straight to `z-plan`.
 - **Manufacturing fake alternatives** — if there's really one good way, say so and move on.
+
+## Model fit
+
+Rarely needed with a frontier model, which explores options on its own when asked. The visual companion is still worth invoking by name for UI and UX ideation at any tier. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.

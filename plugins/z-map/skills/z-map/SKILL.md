@@ -102,3 +102,7 @@ digraph codemap {
 - **Committing it for the user** — write the files, summarize, hand off. The user commits.
 - **Unlabeled diagram nodes** — every Mermaid node must carry a file path so it's navigable, not decorative.
 - **Fresh SHA, stale truth** — advancing built_against_sha without revalidating map claims/pointers affected by the changed files. A map can be metadata-fresh while semantically stale; changed referenced files invalidate their mapped claims.
+
+## Model fit
+
+Needed at every tier. A cold session can't remember a codebase, and re-reading the tree costs far more than the injected map. See [MODEL-FIT.md](../../../../MODEL-FIT.md) for which plugins to install per model tier.
