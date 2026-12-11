@@ -11,6 +11,7 @@ review on its own ground. It skips it and covers what a self-review can't see:
 | **Blast radius** | It reads the diff, not the callers, consumers, and sibling code outside it. |
 | **House knowledge** | It has the repo `CLAUDE.md`. It doesn't have this reviewer's local map, worklog, tech-debt list, or memories. |
 | **Tests** | It wrote the tests, so it checks that they pass, not that they would fail if the behavior broke. |
+| **Security** | Self-reviews read the diff as the author ("does it work?"), not as an attacker. |
 | **Runtime** | Its reviews were static reads. This one can run the code. |
 
 ## Step 0: gather context (main session)
@@ -30,16 +31,20 @@ Collect:
   connector is available. Otherwise use the description alone and say so.
 - **Already raised**: every existing review comment and review body, from humans and bots, and
   commit messages like "address review". These are the dedupe list.
-- **Size**: if the diff is under ~150 changed lines, run one subagent with all three lens contracts
-  instead of three. Fan-out doesn't pay for itself on a small PR.
+- **Size**: if the diff is under ~150 changed lines, run one subagent with lenses A–C instead of
+  three. Fan-out doesn't pay for itself on a small PR. The security lens always gets its own
+  subagent.
 - **Local knowledge**: the paths that exist among the codebase map (`.z/map/map.md`), the worklog
   (`.z/log/log.md`, `.z/log/archive.md`), any tech-debt file named in `CLAUDE.local.md`, and the
   user's memory directory. These are what make this review different, so pass the paths explicitly.
 
-## Step 1: three lens subagents, in parallel
+## Step 1: lens subagents, in parallel
 
-Dispatch fresh subagents (general-purpose, read and shell access, no edits) in one message. Each one
-gets the shared preamble below and then its own lens contract.
+Dispatch fresh subagents (general-purpose, read and shell access, no edits) in one message: lenses
+A–C below, each with the shared preamble, plus the **security lens** from
+[security-lens.md](security-lens.md). Give the security lens the PR's diff, its intent, the repo
+security checklist, and the dedupe list. Its own prompt doesn't use the "skip what a diff-only
+review catches" rule: no security finding is too obvious to report.
 
 **Shared preamble:**
 
@@ -115,7 +120,7 @@ Verify each finding against the code, as in the own-diff mode: spot-check CONFIR
 PLAUSIBLE ones from scratch. Drop anything that's already raised, generic, or wrong. Then report:
 
 1. **Verdict**, in one line: approve / approve with comments / request changes.
-2. **Findings** by severity, each tagged with its lens and its "why a self-review missed it" source.
+2. **Findings** by severity, security ones included and ranked by their own scale, each tagged with its lens and its "why a self-review missed it" source.
    Give each a comment-ready sentence or two that the user can paste onto the PR.
 3. **Requirements check**: the Lens A table, compressed to the gaps.
 4. **Tests**: suite results, and the coverage gaps that survived triage.
