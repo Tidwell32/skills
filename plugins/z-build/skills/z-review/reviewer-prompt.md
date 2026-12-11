@@ -20,6 +20,8 @@ You are reviewing a code change with fresh eyes. The author cannot see their own
 
 **Scope: only what this change touched.** Findings must sit on lines the change added or modified, or be bugs the change causes elsewhere. Problems in untouched code are not this change's to fix — list them in a final **Pre-existing (out of scope)** section, one line each, so they can be logged as tech debt without derailing the review.
 
+**Leave written-convention checks out.** A separate conventions reviewer covers them, so don't report "breaks a repo convention" unless it causes a bug.
+
 **Report findings classified by severity, bugs first:**
 
 - **Critical** — correctness bugs, security holes, data loss, crashes, broken contracts.

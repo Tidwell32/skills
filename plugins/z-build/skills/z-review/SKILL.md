@@ -25,9 +25,12 @@ name means teammate-PR mode.
 
 Dispatch **one** fresh subagent (general-purpose, with file-reading and shell access) using the prompt in [reviewer-prompt.md](reviewer-prompt.md). It assembles the full change itself — committed, staged, unstaged, and untracked, since z-build leaves work uncommitted — reads the changed files for context, and returns findings classified by severity — correctness/security bugs first, then reuse/simplification/efficiency — each tagged **CONFIRMED** (traced) or **PLAUSIBLE** (suspected).
 
-**In parallel, dispatch the security lens** ([security-lens.md](security-lens.md)) as a second fresh subagent, in the same message. It reads the same change as an attacker. Skip it only when the diff has no executable surface (docs, comments, test-only, styling), and say so.
+**In the same message, dispatch two more fresh subagents in parallel:**
 
-Two subagents, one pass each: bugs and security. Don't fan out more reviewers than that for an ordinary change.
+- the **security lens** ([security-lens.md](security-lens.md)), which reads the change as an attacker. Skip it only when the diff has no executable surface (docs, comments, test-only, styling), and say so.
+- the **conventions lens** ([conventions-lens.md](conventions-lens.md)) on a mid-tier model (`model: "sonnet"`), which checks the diff against the repo's written conventions. Skip it only for docs- or comments-only diffs.
+
+Three subagents, one pass each: bugs, security, conventions. Don't fan out more reviewers than that for an ordinary change.
 
 **Other reviewers:** for a large or high-stakes diff of your own, add the built-in `/code-review` (a verification pass, PR-number targets). Suggest it; the user launches it. Don't use it for a teammate's PR: it asks the same generic question the author's review already answered. A repo-local reviewer agent pinned to a weaker model, or carrying its own copy of the conventions, is the weakest option: weaker reasoning and drifted rules.
 
@@ -52,7 +55,7 @@ Quality cleanups beyond bug-hunting (reuse, dead weight, altitude) are `z-simpli
 
 - **Reviewing it yourself instead of dispatching** — you can't get fresh context on your own work. That's why this exists.
 - **Implementing findings blindly** — verify each against the code first; push back on the wrong ones.
-- **Fanning out many reviewers** — the bug reviewer plus the security lens is the whole set for an ordinary diff.
+- **Fanning out many reviewers** — bugs, security and conventions is the whole set for an ordinary diff.
 - **Folding security into the bug reviewer** — it gets a line's worth of attention there. Keep it a separate subagent.
 - **Skipping the re-test after fixes** — a fix is a change; re-run and show evidence.
 - **Committing the result** — never; hand off the working tree.

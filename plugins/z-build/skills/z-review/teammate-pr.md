@@ -14,6 +14,10 @@ review on its own ground. It skips it and covers what a self-review can't see:
 | **Security** | Self-reviews read the diff as the author ("does it work?"), not as an attacker. |
 | **Runtime** | Its reviews were static reads. This one can run the code. |
 
+It is also a **superset** of the author's review on one axis: a conventions pass checks the diff
+against the repo's written rules, because "the author already ran that" fails whenever they didn't,
+pushed after reviewing, or reviewed against older rules.
+
 ## Step 0: gather context (main session)
 
 Run this from the PR's worktree (`wt pr <n>` or equivalent) when possible. Without a checkout you
@@ -33,7 +37,7 @@ Collect:
   commit messages like "address review". These are the dedupe list.
 - **Size**: if the diff is under ~150 changed lines, run one subagent with lenses A–C instead of
   three. Fan-out doesn't pay for itself on a small PR. The security lens always gets its own
-  subagent.
+  subagent, and so does the conventions lens.
 - **Local knowledge**: the paths that exist among the codebase map (`.z/map/map.md`), the worklog
   (`.z/log/log.md`, `.z/log/archive.md`), any tech-debt file named in `CLAUDE.local.md`, and the
   user's memory directory. These are what make this review different, so pass the paths explicitly.
@@ -42,17 +46,20 @@ Collect:
 
 Dispatch fresh subagents (general-purpose, read and shell access, no edits) in one message: lenses
 A–C below, each with the shared preamble, plus the **security lens** from
-[security-lens.md](security-lens.md). Give the security lens the PR's diff, its intent, the repo
+[security-lens.md](security-lens.md) and the **conventions lens** from
+[conventions-lens.md](conventions-lens.md) on a mid-tier model (`model: "sonnet"`). The conventions
+lens gets the PR's diff and any extra convention sources the project names. Give the security lens the PR's diff, its intent, the repo
 security checklist, and the dedupe list. Its own prompt doesn't use the "skip what a diff-only
 review catches" rule: no security finding is too obvious to report.
 
 **Shared preamble:**
 
 > You are reviewing teammate PR #<n>, "<title>", by <author>, against `origin/<base>` (merge-base
-> `<sha>`). The author's own AI review has already run on this diff, more than once. **Do not report
-> what a diff-only review catches**: style, naming, missing null checks visible in the hunk, local
-> simplifications, or typos. The one exception is a Critical bug (data loss, a security hole, a broken
-> contract), which you report however obvious it is.
+> `<sha>`). The author's own AI review has already run on this diff, more than once, and separate
+> reviewers cover written conventions and security. **Do not report what a diff-only bug review
+> catches** (missing null checks visible in the hunk, local simplifications, typos), and don't
+> report convention or style violations at all. The one exception is a Critical bug (data loss, a
+> security hole, a broken contract), which you report however obvious it is.
 >
 > Intent: <PR description / ticket AC, verbatim>
 >
@@ -122,10 +129,11 @@ PLAUSIBLE ones from scratch. Drop anything that's already raised, generic, or wr
 1. **Verdict**, in one line: approve / approve with comments / request changes.
 2. **Findings** by severity, security ones included and ranked by their own scale, each tagged with its lens and its "why a self-review missed it" source.
    Give each a comment-ready sentence or two that the user can paste onto the PR.
-3. **Requirements check**: the Lens A table, compressed to the gaps.
-4. **Tests**: suite results, and the coverage gaps that survived triage.
-5. **Click-through script.**
-6. **Already raised**: one line saying how many existing comments the findings overlapped with,
+3. **Conventions**: the conventions lens's violations as one compact list, minus any already raised.
+4. **Requirements check**: the Lens A table, compressed to the gaps.
+5. **Tests**: suite results, and the coverage gaps that survived triage.
+6. **Click-through script.**
+7. **Already raised**: one line saying how many existing comments the findings overlapped with,
    and any that are still unfixed.
 
 **Never post to the PR.** The user decides what gets said and posts it. Don't edit the PR
